@@ -1,0 +1,1074 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SetSail Novel Course: Frankenstein Chapters 1-3</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .literary-text {
+            font-family: 'Playfair Display', serif;
+            line-height: 1.8;
+        }
+        /* Highlighting Classes */
+        .highlight-hubris {
+            background-color: rgba(239, 68, 68, 0.2);
+            border-bottom: 2px solid rgb(239, 68, 68);
+        }
+        .highlight-sublime {
+            background-color: rgba(16, 185, 129, 0.2);
+            border-bottom: 2px solid rgb(16, 185, 129);
+        }
+        .highlight-devotion {
+            background-color: rgba(59, 130, 246, 0.2);
+            border-bottom: 2px solid rgb(59, 130, 246);
+        }
+        .highlight-alchemy {
+            background-color: rgba(245, 158, 11, 0.2);
+            border-bottom: 2px solid rgb(245, 158, 11);
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 3px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 flex flex-col min-h-screen antialiased">
+
+    <!-- TOP HEADER -->
+    <header class="bg-slate-900 text-white border-b border-slate-800 sticky top-0 z-40 px-4 py-3 shadow-md">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-3">
+            <div class="flex items-center gap-3">
+                <span class="bg-indigo-600 text-white text-xs font-bold tracking-widest uppercase px-2.5 py-1 rounded-md shadow-sm">
+                    SetSail Novel Course
+                </span>
+                <h1 class="text-lg md:text-xl font-bold tracking-tight text-slate-100 flex items-center gap-2">
+                    Frankenstein <span class="text-slate-400 font-light">| Chapters I–III</span>
+                </h1>
+            </div>
+            
+            <div class="flex items-center gap-4 w-full md:w-auto justify-between md:justify-end">
+                <!-- Progress Tracker -->
+                <div class="flex items-center gap-2 bg-slate-800 px-3 py-1.5 rounded-lg border border-slate-700 text-xs text-slate-300">
+                    <span class="font-medium">Lesson Completion:</span>
+                    <div class="w-24 bg-slate-700 h-2 rounded-full overflow-hidden">
+                        <div id="progress-bar" class="bg-indigo-500 h-full w-0 transition-all duration-500"></div>
+                    </div>
+                    <span id="progress-text" class="font-bold text-indigo-400">0%</span>
+                </div>
+                
+                <button onclick="resetWorkstation()" class="text-xs text-slate-400 hover:text-rose-400 transition-colors flex items-center gap-1.5 bg-slate-800 hover:bg-slate-800/80 px-2.5 py-1.5 rounded-md border border-slate-700">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" /></svg>
+                    Reset Progress
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN CORE WRAPPER -->
+    <main class="flex-1 max-w-7xl w-full mx-auto p-4 grid grid-cols-1 lg:grid-cols-12 gap-6 h-[calc(100vh-60px)] overflow-hidden">
+        
+        <!-- LEFT PANEL: THE INTERACTIVE READING CODES (LG: 7 cols) -->
+        <section class="lg:col-span-7 flex flex-col bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden h-full">
+            
+            <!-- Chapter Selection & Highlighting Toggles -->
+            <div class="bg-slate-50 border-b border-slate-200 p-3.5 space-y-3">
+                <div class="flex items-center justify-between">
+                    <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Excerpts Workspace</span>
+                    <div class="flex gap-1" id="chapter-tabs">
+                        <button onclick="switchChapter('ch1')" id="tab-ch1" class="px-3 py-1 rounded-md text-xs font-semibold transition-all shadow-sm bg-indigo-600 text-white">Chapter I</button>
+                        <button onclick="switchChapter('ch2')" id="tab-ch2" class="px-3 py-1 rounded-md text-xs font-semibold transition-all bg-slate-200 text-slate-700 hover:bg-slate-300">Chapter II</button>
+                        <button onclick="switchChapter('ch3')" id="tab-ch3" class="px-3 py-1 rounded-md text-xs font-semibold transition-all bg-slate-200 text-slate-700 hover:bg-slate-300">Chapter III</button>
+                    </div>
+                </div>
+
+                <!-- Highlight Controls -->
+                <div class="pt-2 border-t border-slate-200/60 flex flex-wrap gap-2 items-center">
+                    <span class="text-[11px] font-semibold text-slate-400 uppercase mr-1">Thematic Lens:</span>
+                    <button onclick="toggleHighlight('hubris')" id="hl-hubris" class="text-xs px-2.5 py-1 rounded-full border border-red-300 bg-red-50 text-red-700 hover:bg-red-100 transition-all font-medium flex items-center gap-1.5">
+                        <span class="w-2 h-2 rounded-full bg-red-500"></span> Tragic Hubris
+                    </button>
+                    <button onclick="toggleHighlight('sublime')" id="hl-sublime" class="text-xs px-2.5 py-1 rounded-full border border-emerald-300 bg-emerald-50 text-emerald-700 hover:bg-emerald-100 transition-all font-medium flex items-center gap-1.5">
+                        <span class="w-2 h-2 rounded-full bg-emerald-500"></span> Romantic Sublime
+                    </button>
+                    <button onclick="toggleHighlight('devotion')" id="hl-devotion" class="text-xs px-2.5 py-1 rounded-full border border-blue-300 bg-blue-50 text-blue-700 hover:bg-blue-100 transition-all font-medium flex items-center gap-1.5">
+                        <span class="w-2 h-2 rounded-full bg-blue-500"></span> Domestic Devotion
+                    </button>
+                    <button onclick="toggleHighlight('alchemy')" id="hl-alchemy" class="text-xs px-2.5 py-1 rounded-full border border-amber-300 bg-amber-50 text-amber-700 hover:bg-amber-100 transition-all font-medium flex items-center gap-1.5">
+                        <span class="w-2 h-2 rounded-full bg-amber-500"></span> Early Alchemy
+                    </button>
+                </div>
+            </div>
+
+            <!-- Scrollable Excerpt Pane -->
+            <div id="text-container" class="flex-1 p-6 overflow-y-auto literary-text text-base md:text-lg text-slate-700 space-y-6 select-text">
+                
+                <!-- CHAPTER I -->
+                <div id="content-ch1" class="space-y-4">
+                    <div class="border-l-4 border-indigo-500 pl-4 py-1 mb-6">
+                        <h2 class="text-2xl font-bold font-sans text-slate-900 tracking-tight">Chapter I: Sheltered Foundations</h2>
+                        <p class="text-xs text-slate-500 font-sans tracking-wide uppercase mt-1">On Genevese Roots, Domestic Protection, and Adoption of the Foil</p>
+                    </div>
+
+                    <p>
+                        I am by birth a Genevese, and my family is one of the most <span class="cursor-help border-b border-dashed border-slate-400 font-medium text-slate-900" onclick="showVocab('Genevese', 'A native of Geneva, Switzerland, which in the 18th century was associated with republican liberty, civic pride, and Protestant intellectualism.')">distinguished</span> of that republic. My ancestors had been for many years counsellors and syndics; and my father had filled several public situations with honour and reputation. 
+                    </p>
+
+                    <p class="highlightable text-devotion" data-type="devotion">
+                        As the circumstances of his marriage illustrate his character, I cannot refrain from relating them. My father’s intimate friend was Beaufort, a merchant of proud integrity, who fell into poverty. There was a show of great devotion in my father's quest to seek out Beaufort; he loved him with absolute tenderness, and upon Beaufort's death, he took Caroline, Beaufort’s daughter, under his protection.
+                    </p>
+
+                    <p class="highlightable text-devotion" data-type="devotion">
+                        He came like a protecting spirit to the poor girl, and eventually married her. There was a show of mutual affection; my father strove to shelter her from every rough wind, and her gratitude manifested in a deep, absolute domestic love. When I was born, their devotion only multiplied. I was their plaything and their idol, and the child of their constant care.
+                    </p>
+
+                    <p>
+                        During a tour of Italy, my mother's benevolent heart led her to visit a poor cot of peasants. There, she discovered a child who seemed of a different stock—she was <span class="highlightable text-sublime" data-type="sublime">heaven-sent, thin and very fair. Her hair was the brightest gold, and she seemed a distinct creature from the dark-eyed rustic children.</span>
+                    </p>
+
+                    <p class="highlightable text-sublime" data-type="sublime">
+                        This was Elizabeth Lavenza, who became the inmate of my parent's house. On the evening before she was presented to me, my mother said playfully, “I have a pretty present for my Victor—to-morrow he shall have it.” And when on the morrow she presented Elizabeth as a cherished sister, I received her with deep affection, looking upon her as mine only to protect, love, and cherish.
+                    </p>
+                </div>
+
+                <!-- CHAPTER II -->
+                <div id="content-ch2" class="hidden space-y-4">
+                    <div class="border-l-4 border-indigo-500 pl-4 py-1 mb-6">
+                        <h2 class="text-2xl font-bold font-sans text-slate-900 tracking-tight">Chapter II: Vehement Passions & Blasted Ovens</h2>
+                        <p class="text-xs text-slate-500 font-sans tracking-wide uppercase mt-1">On the Diverging Worldviews, Alchemical Temptation, and the Blasted Tree</p>
+                    </div>
+
+                    <p>
+                        We grew up together; there was but a year’s difference in our age. <span class="highlightable text-sublime" data-type="sublime">Elizabeth was of a calmer and more concentrated disposition; she delighted in the appearances of things—the majestic shapes of mountains and changes of seasons. I, on the other hand, investigated their causes.</span> The world was to me a secret which I desired to divine.
+                    </p>
+
+                    <p class="highlightable text-hubris" data-type="hubris">
+                        My temper was sometimes violent, and my passions <span class="cursor-help border-b border-dashed border-slate-400 font-medium text-slate-900" onclick="showVocab('vehement', 'Intense, forceful, passionate, and marked by strong, unyielding emotion.')">vehement</span>. It was my temper to pursue learning with a ferocity that bordered on madness. I did not care for the social triumphs of school, but I thirsted with an ardent desire to unlock the hidden laws of nature.
+                    </p>
+
+                    <p>
+                        In addition to Elizabeth, I possessed a boyhood friend: <span class="cursor-help border-b border-dashed border-slate-400 font-medium text-slate-900" onclick="showVocab('foil', 'A character who contrasts with another character to highlight particular qualities of the other.')">Henry Clerval</span>. He was a boy of singular talent and fancy. He loved enterprise, hardship, and even danger. He occupied himself with the moral relations of things, books of chivalry, and heroic romances. He was the perfect balance to my cold, scientific curiosity.
+                    </p>
+
+                    <p class="highlightable text-alchemy" data-type="alchemy">
+                        When I was thirteen years of age, we all went on a party of pleasure to the baths near Thonon. Here, I casually found a volume of the writings of <span class="cursor-help border-b border-dashed border-slate-400 font-medium text-slate-950" onclick="showVocab('Cornelius Agrippa', 'An influential 16th-century German alchemist, astrologer, and occult writer who believed in magical and spiritual control over physical elements.')">Cornelius Agrippa</span>. A new light seemed to dawn upon me. I read it with fire. What I desired to master was not modern science, but the grand, god-like powers of old: the secrets of turning lead to gold, and above all, discovering the elixir of life to banish all disease from human frame!
+                    </p>
+
+                    <p class="highlightable text-alchemy" data-type="alchemy">
+                        When I showed this book to my father, he glanced carelessly at the title-page and said, “Ah! Cornelius Agrippa! My dear Victor, do not waste your time upon this; it is sad trash.” If my father had taken the pains to explain that the principles of Agrippa had been exploded, I should have thrown the book aside. Instead, I continued to devour the works of Paracelsus and Albertus Magnus, building castles of scientific fantasy.
+                    </p>
+
+                    <p>
+                        When I was about fifteen, we witnessed a most violent thunderstorm. As I stood at the door, suddenly I beheld a stream of fire issue from an old, magnificent oak; and the instant the stroke had passed, the tree was shattered into thin ribbons of wood. I had never beheld anything so utterly destroyed.
+                    </p>
+
+                    <p class="highlightable text-hubris" data-type="hubris">
+                        A modern natural philosopher who was with us explained the theory of electricity and galvanism. This shock completely threw my old alchemists into the shade. I felt a sudden contempt for natural philosophy, and in this state, I turned my attention to the study of mathematics, which was built on secure and firm foundations. 
+                    </p>
+
+                    <p class="highlightable text-hubris" data-type="hubris">
+                        It was the last effort of my guardian angel to get me off the path to ruin. But destiny was too potent, and her immutable laws had decreed my utter and terrible destruction.
+                    </p>
+                </div>
+
+                <!-- CHAPTER III -->
+                <div id="content-ch3" class="hidden space-y-4">
+                    <div class="border-l-4 border-indigo-500 pl-4 py-1 mb-6">
+                        <h2 class="text-2xl font-bold font-sans text-slate-900 tracking-tight">Chapter III: The Catalyst of Ingolstadt</h2>
+                        <p class="text-xs text-slate-500 font-sans tracking-wide uppercase mt-1">On Ironic Loss, Melancholy Departures, and the Two Professors</p>
+                    </div>
+
+                    <p class="highlightable text-devotion" data-type="devotion">
+                        When I had attained the age of seventeen, my parents resolved that I should become a student at the University of Ingolstadt. But before my departure, a terrible omen occurred. Elizabeth had caught the scarlet fever; her illness was severe. My mother, unable to restrain her devoted affection, attended her sickbed. Elizabeth recovered, but my mother caught the pestilence.
+                    </p>
+
+                    <p class="highlightable text-devotion" data-type="devotion">
+                        On her deathbed, her countenance was calm. She joined my hand to Elizabeth's: “My children,” she said, “my firmest hopes of future happiness were placed on your union. This expectation will now be the consolation of your father.” She died peacefully, leaving a void that cast a deep, melancholy shadow over our household.
+                    </p>
+
+                    <p>
+                        The day of my departure to Ingolstadt arrived. I obtained a stay of some weeks, but at last I was hurried away. I sat alone in the carriage. <span class="highlightable text-devotion" data-type="devotion">I had been accustomed to be surrounded by amiable companions; I was now alone, and felt myself totally unfitted to go among strangers.</span> This isolation hung heavily upon my spirit.
+                    </p>
+
+                    <p>
+                        My first task at the university was to introduce myself to the professors. I first met <span class="cursor-help border-b border-dashed border-slate-400 font-medium text-slate-900" onclick="showVocab('M. Krempe', 'Professor of natural philosophy at Ingolstadt. He is described as a short, squat man, with a repulsive face and an intolerant, abrasive voice.')">M. Krempe</span>, professor of natural philosophy. He was a little squat man with a gruff voice and a repulsive countenance. When I informed him of my reading of alchemists, he burst into a harsh laugh: “Have you really wasted your time on such nonsense? You must begin your studies entirely anew.” He filled me with intense disgust.
+                    </p>
+
+                    <p class="highlightable text-alchemy" data-type="alchemy">
+                        I had a great contempt for modern natural philosophy. The ancient teachers of science sought immortality and power, whereas the modern professors seemed only to prove that we were small, making tiny measurements that lacked all grandeur.
+                    </p>
+
+                    <p>
+                        However, a few days later, I attended a lecture by <span class="cursor-help border-b border-dashed border-slate-400 font-medium text-slate-900" onclick="showVocab('M. Waldman', 'Professor of chemistry. He has a mild, sweet voice, is dignified and gentlemanly, with a highly pleasing and Byronic physiognomy.')">M. Waldman</span>, professor of chemistry. He was of a very different character. He had a sweet voice, a pleasing <span class="cursor-help border-b border-dashed border-slate-400 font-medium text-slate-900" onclick="showVocab('physiognomy', 'The assessment of a person\'s character or personality from their outer appearance, especially the face.')">physiognomy</span>, and a noble manner.
+                    </p>
+
+                    <p class="highlightable text-hubris" data-type="hubris">
+                        Waldman spoke of the modern chemists: “These philosophers, whose hands seem only made to dabble in dirt, have indeed performed miracles. They penetrate into the recesses of nature, and show how she works in her hiding-places. They have acquired new and almost unlimited powers; they can command the thunders of heaven, mimic the earthquake, and even mock the invisible world with its own shadows.”
+                    </p>
+
+                    <p class="highlightable text-hubris" data-type="hubris">
+                        His words acted as a potent <span class="cursor-help border-b border-dashed border-slate-400 font-medium text-slate-900" onclick="showVocab('catalyst', 'A substance or event that increases the rate of a reaction, or precipitates a dramatic change.')">catalyst</span>. I felt as if my soul were grappling with a palpable enemy. “I will pioneer a new route,” I vowed to myself, “explore unknown powers, and unfold to the world the deepest mysteries of creation!”
+                    </p>
+                </div>
+
+            </div>
+
+            <!-- Contextual Vocab Display Pane -->
+            <div id="vocab-box" class="bg-indigo-50 border-t border-indigo-100 p-3 flex items-start gap-2.5 hidden transition-all duration-300">
+                <div class="bg-indigo-600 text-white p-1 rounded">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" /></svg>
+                </div>
+                <div class="flex-1">
+                    <h4 id="vocab-title" class="text-xs font-bold uppercase tracking-wider text-indigo-900">Vocabulary Definition</h4>
+                    <p id="vocab-desc" class="text-xs text-indigo-950 mt-0.5 leading-relaxed">Click any dotted term in the text to see its literary meaning here.</p>
+                </div>
+                <button onclick="hideVocab()" class="text-slate-400 hover:text-slate-600">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" /></svg>
+                </button>
+            </div>
+        </section>
+
+        <!-- RIGHT PANEL: INTERACTIVE LESSON MODULE (LG: 5 cols) -->
+        <section class="lg:col-span-5 flex flex-col bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden h-full">
+            
+            <!-- Navigation Tabs for the workspace -->
+            <div class="bg-slate-900 text-white flex flex-wrap border-b border-slate-800">
+                <button onclick="switchWorkspaceTab('quiz')" id="tab-btn-quiz" class="flex-1 min-w-[80px] py-3 text-[10px] font-bold uppercase tracking-wider border-b-2 border-indigo-500 text-indigo-400 transition-all bg-slate-800/50">
+                    1. Quiz
+                </button>
+                <button onclick="switchWorkspaceTab('reflection')" id="tab-btn-reflection" class="flex-1 min-w-[80px] py-3 text-[10px] font-bold uppercase tracking-wider border-b-2 border-transparent text-slate-400 hover:text-slate-200 transition-all">
+                    2. Journal
+                </button>
+                <button onclick="switchWorkspaceTab('lit-terms')" id="tab-btn-lit-terms" class="flex-1 min-w-[100px] py-3 text-[10px] font-bold uppercase tracking-wider border-b-2 border-transparent text-slate-400 hover:text-slate-200 transition-all">
+                    3. Lit Terms
+                </button>
+                <button onclick="switchWorkspaceTab('notes')" id="tab-btn-notes" class="flex-1 min-w-[80px] py-3 text-[10px] font-bold uppercase tracking-wider border-b-2 border-transparent text-slate-400 hover:text-slate-200 transition-all">
+                    4. Notes
+                </button>
+            </div>
+
+            <!-- TAB 1: INTENSIVE QUIZ (Scrollable Container) -->
+            <div id="pane-quiz" class="flex-1 overflow-y-auto p-5 space-y-6">
+                <div class="bg-indigo-50/50 border border-indigo-100 rounded-lg p-3 text-xs text-indigo-950 flex gap-2">
+                    <div class="bg-indigo-600 text-white rounded p-1 h-fit">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" /></svg>
+                    </div>
+                    <div>
+                        <span class="font-bold">Active Workbook:</span> This interactive questionnaire mirrors the exact critical analysis benchmarks for Chapters I--III. Complete all questions to build mastery.
+                    </div>
+                </div>
+
+                <div id="quiz-list" class="space-y-6">
+                    <!-- Dynamic rendering will happen here -->
+                </div>
+            </div>
+
+            <!-- TAB 2: ANALYSIS JOURNAL (Reflective short answer worksheet) -->
+            <div id="pane-reflection" class="hidden flex-1 overflow-y-auto p-5 space-y-6">
+                <div class="bg-emerald-50/60 border border-emerald-100 rounded-lg p-3 text-xs text-emerald-950 flex gap-2">
+                    <div class="bg-emerald-600 text-white rounded p-1 h-fit">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" /></svg>
+                    </div>
+                    <div>
+                        <span class="font-bold">Reflection Desk:</span> Answer these prompts directly. Click <span class="italic font-semibold text-emerald-800">"Toggle Exemplar Analysis"</span> to cross-evaluate your written response with our syllabus answers.
+                    </div>
+                </div>
+
+                <!-- --- GROUP 1: CORE SYLLABUS QUESTIONS --- -->
+                <div class="border-b border-slate-200 pb-2">
+                    <span class="text-[11px] font-bold text-indigo-600 uppercase tracking-widest">Section A: Core Syllabus Prompts</span>
+                </div>
+
+                <!-- Reflection 1 -->
+                <div class="space-y-3 bg-slate-50 p-4 rounded-lg border border-slate-200">
+                    <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400">Prompt 1: Characters & Foils</h3>
+                    <p class="text-sm font-semibold text-slate-800">Compare Victor Frankenstein's intellectual pursuits with Elizabeth's worldview, and explain how Henry Clerval serves as an essential contrast to Victor.</p>
+                    <textarea id="ref-q1" oninput="saveReflection('ref-q1')" placeholder="Write your paragraph analysis here..." class="w-full h-28 text-xs p-3 border border-slate-300 rounded-md focus:ring-1 focus:ring-indigo-500 focus:outline-none bg-white text-slate-800" style="font-family: inherit;"></textarea>
+                    
+                    <button onclick="toggleExemplar('exemplar-q1')" class="text-xs font-bold text-indigo-600 hover:text-indigo-800 flex items-center gap-1">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" /><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" /></svg>
+                        Toggle Exemplar Analysis
+                    </button>
+                    <div id="exemplar-q1" class="hidden p-3 bg-indigo-50 border border-indigo-100 rounded-md text-xs text-indigo-950 space-y-1.5">
+                        <span class="font-bold uppercase text-[10px] tracking-wider text-indigo-800 block">Exemplar Rubric Response:</span>
+                        <p class="leading-relaxed">Victor is passionately curious to investigate natural causes and hidden natural laws, whereas Elizabeth has a calmer disposition and delights simply in the appearance of things (aesthetic beauty). Henry Clerval acts as a boyhood foil, centering his imagination not on the mathematical mysteries of natural science, but on books of chivalry, heroic romances, and the moral relations of things.</p>
+                    </div>
+                </div>
+
+                <!-- Reflection 2 -->
+                <div class="space-y-3 bg-slate-50 p-4 rounded-lg border border-slate-200">
+                    <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400">Prompt 2: Foreshadowing & Ominous Paths</h3>
+                    <p class="text-sm font-semibold text-slate-800">How is Caroline's death ironical, and what specific tragic flaw and future destination are foreshadowed in Victor's departure and temporary study of mathematics?</p>
+                    <textarea id="ref-q2" oninput="saveReflection('ref-q2')" placeholder="Write your paragraph analysis here..." class="w-full h-28 text-xs p-3 border border-slate-300 rounded-md focus:ring-1 focus:ring-indigo-500 focus:outline-none bg-white text-slate-800" style="font-family: inherit;"></textarea>
+                    
+                    <button onclick="toggleExemplar('exemplar-q2')" class="text-xs font-bold text-indigo-600 hover:text-indigo-800 flex items-center gap-1">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" /><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" /></svg>
+                        Toggle Exemplar Analysis
+                    </button>
+                    <div id="exemplar-q2" class="hidden p-3 bg-indigo-50 border border-indigo-100 rounded-md text-xs text-indigo-950 space-y-1.5">
+                        <span class="font-bold uppercase text-[10px] tracking-wider text-indigo-800 block">Exemplar Rubric Response:</span>
+                        <p class="leading-relaxed">Caroline's death is ironic because she contracts the fatal scarlet fever directly as a consequence of caring for and saving the life of Elizabeth. Victor demonstrates the tragic flaw of "vehement passions." His switch to mathematics after observing the blasted oak represents a protective detour (his "guardian angel's" effort to shield him), yet it is foreshadowed that returning to natural philosophy will eventually lead to his ultimate ruin and destruction.</p>
+                    </div>
+                </div>
+
+                <!-- Reflection 3 -->
+                <div class="space-y-3 bg-slate-50 p-4 rounded-lg border border-slate-200">
+                    <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400">Prompt 3: The Catalyst of Waldman</h3>
+                    <p class="text-sm font-semibold text-slate-800">Contrast M. Krempe and M. Waldman. How does Waldman act as a catalyst for Victor’s destructive hubris?</p>
+                    <textarea id="ref-q3" oninput="saveReflection('ref-q3')" placeholder="Write your paragraph analysis here..." class="w-full h-28 text-xs p-3 border border-slate-300 rounded-md focus:ring-1 focus:ring-indigo-500 focus:outline-none bg-white text-slate-800" style="font-family: inherit;"></textarea>
+                    
+                    <button onclick="toggleExemplar('exemplar-q3')" class="text-xs font-bold text-indigo-600 hover:text-indigo-800 flex items-center gap-1">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" /><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" /></svg>
+                        Toggle Exemplar Analysis
+                    </button>
+                    <div id="exemplar-q3" class="hidden p-3 bg-indigo-50 border border-indigo-100 rounded-md text-xs text-indigo-950 space-y-1.5">
+                        <span class="font-bold uppercase text-[10px] tracking-wider text-indigo-800 block">Exemplar Rubric Response:</span>
+                        <p class="leading-relaxed">M. Krempe is short, squat, and physically repulsive, with an intolerant voice and harsh contempt for Victor's beloved alchemists. M. Waldman has a pleasing, Byronic physiognomy, a sweet voice, and a noble, open-minded manner. He serves as a catalyst by reconciling the past and future: he explains that ancient alchemists paved the way for modern chemistry, allowing Victor to retain his grandiose, immortality-seeking desires and fuse them with modern scientific tools, triggering his fatal hubristic crusade.</p>
+                    </div>
+                </div>
+
+                <!-- --- GROUP 2: CRITICAL THINKING OPEN RESPONSES --- -->
+                <div class="border-b border-slate-200 pb-2 pt-4">
+                    <span class="text-[11px] font-bold text-rose-600 uppercase tracking-widest">Section B: Overall Critical Thinking</span>
+                </div>
+
+                <!-- Overall CT Question (Chapters 1-3) -->
+                <div class="space-y-3 bg-slate-50 p-4 rounded-lg border border-slate-200">
+                    <div class="flex items-center justify-between">
+                        <span class="text-[10px] font-bold uppercase tracking-wider text-rose-500">Critical Thinking — Chapters I–III</span>
+                        <span class="text-[10px] bg-rose-100 text-rose-800 px-2 py-0.5 rounded-full font-bold">Psychological Arc</span>
+                    </div>
+                    <p class="text-sm font-semibold text-slate-800 leading-snug">Synthesize Victor's psychological transition from the protective, nurturing environment of Geneva (Ch. I) to his obsessive academic isolation at Ingolstadt (Ch. III). How do shifting physical spaces and changing personal influences catalyze his slide into destructive hubris?</p>
+                    <textarea id="ct-overall" oninput="saveReflection('ct-overall')" placeholder="Write your comprehensive critical analysis here (minimum 2-3 paragraphs recommended)..." class="w-full h-40 text-xs p-3 border border-slate-300 rounded-md focus:ring-1 focus:ring-rose-500 focus:outline-none bg-white text-slate-800" style="font-family: inherit;"></textarea>
+                    
+                    <button onclick="toggleExemplar('exemplar-ct-overall')" class="text-xs font-bold text-rose-600 hover:text-rose-800 flex items-center gap-1">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" /><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" /></svg>
+                        Toggle Critical Exemplar
+                    </button>
+                    <div id="exemplar-ct-overall" class="hidden p-3 bg-rose-50/70 border border-rose-100 rounded-md text-xs text-rose-950 space-y-2">
+                        <span class="font-bold uppercase text-[10px] tracking-wider text-rose-800 block">Exemplar Synthesis Rubric:</span>
+                        <p class="leading-relaxed"><strong>1. Spatial Evolution:</strong> Geneva represents a moral, nurturing domestic sanctuary of "constant care" and community. Elizabeth and Henry Clerval act as spiritual and ethical counter-weights to Victor's inward focus. When Victor departs for the clinical, sterile, and competitive academic environment of Ingolstadt (where he resides "alone" and feels "unfitted to go among strangers"), he loses these domestic anchors. This extreme isolation removes the social and ethical guardrails that kept his passions balanced.</p>
+                        <p class="leading-relaxed"><strong>2. Metamorphosis of Influence:</strong> Victor’s intellectual progression shifts from the magical, unscientific hubris of early alchemy (Agrippa, Paracelsus) to the rigorous empirical techniques of modern science. While his father dismisses alchemy as "sad trash" and M. Krempe mockingly throws it aside, M. Waldman acts as the ultimate psychological catalyst. Waldman bridges the two worlds, validating the alchemists’ grandiose dreams of "unlimited powers" while handing Victor the practical, modern tools of chemistry to execute them. By fusing ancient, God-like goals with modern scientific method in a state of absolute isolation, Victor's slide into destructive hubris is completed.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 3: LITERARY TERMS (Interactive Card Deck) -->
+            <div id="pane-lit-terms" class="hidden flex-1 overflow-y-auto p-5 space-y-4">
+                <div class="bg-indigo-50 border border-indigo-100 rounded-lg p-3 text-xs text-indigo-950 flex gap-2">
+                    <div class="bg-indigo-600 text-white rounded p-1 h-fit">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" /></svg>
+                    </div>
+                    <div>
+                        <span class="font-bold">Literary Matrix:</span> Learn the structural components of Shelley's chapters. Click the toggle buttons below to study concrete text applications from Chapters I--III.
+                    </div>
+                </div>
+
+                <!-- Terms cards grid -->
+                <div class="space-y-3.5">
+                    
+                    <!-- Term 1 -->
+                    <div class="bg-slate-50 border border-slate-200 rounded-lg p-4 space-y-2">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-bold uppercase tracking-wider text-indigo-600 bg-indigo-50 px-2.5 py-1 rounded">Foil</span>
+                            <span class="text-[10px] text-slate-400 font-semibold">Chapters I & II</span>
+                        </div>
+                        <p class="text-[11px] text-slate-500 italic leading-normal">A character who contrasts with another character (usually the protagonist) to highlight particular qualities of the other character.</p>
+                        <button onclick="toggleTermEvidence('term-1')" class="text-xs font-semibold text-slate-700 hover:text-indigo-600 flex items-center gap-1 transition-colors">
+                            <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" /></svg>
+                            Show Quote & Application Analysis
+                        </button>
+                        <div id="term-1" class="hidden bg-white border border-slate-200 rounded p-3 text-xs text-slate-700 space-y-2 leading-relaxed">
+                            <div class="border-l-2 border-indigo-400 pl-2 italic text-slate-600 text-[11px]">
+                                "Elizabeth was of a calmer and more concentrated disposition; she delighted in the appearances of things... I, on the other hand, investigated their causes."
+                            </div>
+                            <p class="text-[11px] text-slate-700">Both **Elizabeth Lavenza** and **Henry Clerval** act as foils to Victor. Elizabeth values the Romantic aesthetic contemplation of nature's majestic outer contours, while Clerval centers his mind on chivalry, literature, and human moral relations. These two contrasts amplify Victor's isolated, hyper-analytical scientific focus.</p>
+                        </div>
+                    </div>
+
+                    <!-- Term 2 -->
+                    <div class="bg-slate-50 border border-slate-200 rounded-lg p-4 space-y-2">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-bold uppercase tracking-wider text-indigo-600 bg-indigo-50 px-2.5 py-1 rounded">Hamartia (Tragic Flaw)</span>
+                            <span class="text-[10px] text-slate-400 font-semibold">Chapter II</span>
+                        </div>
+                        <p class="text-[11px] text-slate-500 italic leading-normal">A fatal flaw leading to the downfall of a tragic hero or heroine.</p>
+                        <button onclick="toggleTermEvidence('term-2')" class="text-xs font-semibold text-slate-700 hover:text-indigo-600 flex items-center gap-1 transition-colors">
+                            <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" /></svg>
+                            Show Quote & Application Analysis
+                        </button>
+                        <div id="term-2" class="hidden bg-white border border-slate-200 rounded p-3 text-xs text-slate-700 space-y-2 leading-relaxed">
+                            <div class="border-l-2 border-indigo-400 pl-2 italic text-slate-600 text-[11px]">
+                                "My temper was sometimes violent, and my passions vehement. It was my temper to pursue learning with a ferocity..."
+                            </div>
+                            <p class="text-[11px] text-slate-700">Victor identifies his primary hamartia as his **vehement passions** combined with a cold, relentless intellectual pride. His studies are pursued with an intense, tunnel-visioned ferocity that blocks out emotional relationships and biological limits, ensuring his later fall.</p>
+                        </div>
+                    </div>
+
+                    <!-- Term 3 -->
+                    <div class="bg-slate-50 border border-slate-200 rounded-lg p-4 space-y-2">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-bold uppercase tracking-wider text-indigo-600 bg-indigo-50 px-2.5 py-1 rounded">Romantic Sublime</span>
+                            <span class="text-[10px] text-slate-400 font-semibold">Chapters I & II</span>
+                        </div>
+                        <p class="text-[11px] text-slate-500 italic leading-normal">The aesthetic concept where raw natural environments evoke awe, grandeur, and an overwhelming spiritual scale that borders on terror.</p>
+                        <button onclick="toggleTermEvidence('term-3')" class="text-xs font-semibold text-slate-700 hover:text-indigo-600 flex items-center gap-1 transition-colors">
+                            <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" /></svg>
+                            Show Quote & Application Analysis
+                        </button>
+                        <div id="term-3" class="hidden bg-white border border-slate-200 rounded p-3 text-xs text-slate-700 space-y-2 leading-relaxed">
+                            <div class="border-l-2 border-indigo-400 pl-2 italic text-slate-600 text-[11px]">
+                                "We witnessed a most violent thunderstorm. Suddenly I beheld a stream of fire issue from an old, magnificent oak..."
+                            </div>
+                            <p class="text-[11px] text-slate-700">The **violent thunderstorm** and the physical destruction of the magnificent oak demonstrate the awe-inspiring, terrifying scale of the sublime. While Elizabeth views this with spiritual admiration, Victor instantly attempts to conquer and categorize it through scientific reductionism (electricity and galvanism).</p>
+                        </div>
+                    </div>
+
+                    <!-- Term 4 -->
+                    <div class="bg-slate-50 border border-slate-200 rounded-lg p-4 space-y-2">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-bold uppercase tracking-wider text-indigo-600 bg-indigo-50 px-2.5 py-1 rounded">Epistolary Frame</span>
+                            <span class="text-[10px] text-slate-400 font-semibold">Chapters I–III Scope</span>
+                        </div>
+                        <p class="text-[11px] text-slate-500 italic leading-normal">A narrative design told through letters, diary entries, or other transcriptions, establishing nested frames of storytelling.</p>
+                        <button onclick="toggleTermEvidence('term-4')" class="text-xs font-semibold text-slate-700 hover:text-indigo-600 flex items-center gap-1 transition-colors">
+                            <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" /></svg>
+                            Show Quote & Application Analysis
+                        </button>
+                        <div id="term-4" class="hidden bg-white border border-slate-200 rounded p-3 text-xs text-slate-700 space-y-2 leading-relaxed">
+                            <div class="border-l-2 border-indigo-400 pl-2 italic text-slate-600 text-[11px]">
+                                "...to relate the circumstances of my parentage and my early education."
+                            </div>
+                            <p class="text-[11px] text-slate-700">Though Chapters I-III are told directly from Victor's point of view, they are nested within **Captain Robert Walton's ongoing letters to his sister, Margaret Saville**, recorded in his Arctic cabin. This structure filters Victor's subjective, tragic confessions through a moral frame anchored in safe, domestic love.</p>
+                        </div>
+                    </div>
+
+                    <!-- Term 5 -->
+                    <div class="bg-slate-50 border border-slate-200 rounded-lg p-4 space-y-2">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-bold uppercase tracking-wider text-indigo-600 bg-indigo-50 px-2.5 py-1 rounded">Foreshadowing</span>
+                            <span class="text-[10px] text-slate-400 font-semibold">Chapter II</span>
+                        </div>
+                        <p class="text-[11px] text-slate-500 italic leading-normal">The use of hints or clues to suggest subsequent dramatic narrative events.</p>
+                        <button onclick="toggleTermEvidence('term-5')" class="text-xs font-semibold text-slate-700 hover:text-indigo-600 flex items-center gap-1 transition-colors">
+                            <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" /></svg>
+                            Show Quote & Application Analysis
+                        </button>
+                        <div id="term-5" class="hidden bg-white border border-slate-200 rounded p-3 text-xs text-slate-700 space-y-2 leading-relaxed">
+                            <div class="border-l-2 border-indigo-400 pl-2 italic text-slate-600 text-[11px]">
+                                "But destiny was too potent, and her immutable laws had decreed my utter and terrible destruction."
+                            </div>
+                            <p class="text-[11px] text-slate-700">Victor uses heavy retrospection, signaling that his return to natural philosophy will lead to **destruction**. Additionally, the shattered tree and Caroline's dying request of marriage foreshadow the physical deaths that will plague the domestic sanctuary of Geneva later on.</p>
+                        </div>
+                    </div>
+
+                    <!-- Term 6 -->
+                    <div class="bg-slate-50 border border-slate-200 rounded-lg p-4 space-y-2">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-bold uppercase tracking-wider text-indigo-600 bg-indigo-50 px-2.5 py-1 rounded">Dramatic Irony</span>
+                            <span class="text-[10px] text-slate-400 font-semibold">Chapter III</span>
+                        </div>
+                        <p class="text-[11px] text-slate-500 italic leading-normal">When the reader's understanding of structural events or thematic implications surpasses that of the characters themselves.</p>
+                        <button onclick="toggleTermEvidence('term-6')" class="text-xs font-semibold text-slate-700 hover:text-indigo-600 flex items-center gap-1 transition-colors">
+                            <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" /></svg>
+                            Show Quote & Application Analysis
+                        </button>
+                        <div id="term-6" class="hidden bg-white border border-slate-200 rounded p-3 text-xs text-slate-700 space-y-2 leading-relaxed">
+                            <div class="border-l-2 border-indigo-400 pl-2 italic text-slate-600 text-[11px]">
+                                "My mother, unable to restrain her devoted affection, attended her sickbed... Caroline caught the pestilence."
+                            </div>
+                            <p class="text-[11px] text-slate-700">**Caroline Beaufort's self-sacrificing death** contains heavy tragic irony. Her extreme, maternal love designed to save her adopted daughter Elizabeth is what kills her. This introduces a structural motif where physical attempts to "create" or "nurture life" lead to direct, immediate death.</p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- TAB 4: MARGIN NOTES (Student Scratchpad) -->
+            <div id="pane-notes" class="hidden flex-1 flex flex-col p-5 space-y-3 overflow-hidden">
+                <div class="flex justify-between items-center">
+                    <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Margin Notes Scratchpad</span>
+                    <span class="text-[10px] text-indigo-600 font-medium bg-indigo-50 px-2 py-0.5 rounded-full">Autosaved</span>
+                </div>
+                <p class="text-xs text-slate-400">Write down key quotes, thoughts, or annotations as you click and read through the chapters. They will stay here across sessions.</p>
+                <textarea id="student-notepad" oninput="saveNote()" placeholder="Start typing your study notes here..." class="flex-1 w-full p-4 border border-slate-200 rounded-lg shadow-inner bg-slate-50 focus:ring-1 focus:ring-indigo-500 focus:outline-none text-xs text-slate-800 leading-relaxed font-mono" style="resize: none;"></textarea>
+            </div>
+            
+        </section>
+    </main>
+
+    <!-- INSTRUCTION MODAL / TOAST -->
+    <div id="toast" class="fixed bottom-6 right-6 z-50 bg-slate-950 text-white px-4 py-3 rounded-xl border border-slate-800 shadow-xl flex items-center gap-3 max-w-sm transform translate-y-12 opacity-0 transition-all duration-300 pointer-events-none">
+        <div id="toast-icon-box" class="bg-indigo-600 text-white rounded p-1.5">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+        </div>
+        <div>
+            <p id="toast-message" class="text-xs font-semibold leading-relaxed">Lesson initialized! Toggle highlight lenses or click on dashed terms to dissect Chapter 1-3.</p>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT LOGIC -->
+    <script>
+        // High-Quality Curriculum Quiz Questions mapped directly to the uploaded sheets (Chapter 1 to 3)
+        const quizData = [
+            {
+                id: 1,
+                question: "What plot exposition does Shelley establish in Chapters I & II regarding Victor's early family environment?",
+                options: [
+                    { text: "A cold, aristocratic upbringing where Victor felt ignored and rejected by his father.", rationale: "Incorrect. The text describes his parents as deeply devoted and protective, calling him 'their plaything and their idol.'", isCorrect: false },
+                    { text: "A sheltered, highly devoted household of proud pedigree where Victor was the absolute center of care.", rationale: "Correct. Victor's parents are from a highly distinguished Genevese line, completely devoted to domestic harmony and caring for Victor.", isCorrect: true },
+                    { text: "A chaotic merchant family constantly plagued by poverty and the threat of bankruptcy.", rationale: "Incorrect. This describes Beaufort, not Victor's immediate father who was a respected public syndic.", isCorrect: false },
+                    { text: "A secluded childhood where Victor was banned from leaving the borders of Switzerland.", rationale: "Incorrect. The family travelled heavily, even adopting Elizabeth during an excursion to Italy.", isCorrect: false }
+                ],
+                hint: "Look closely at how Victor characterizes his parents' background and their immediate affection towards him."
+            },
+            {
+                id: 2,
+                question: "How are Victor and Elizabeth fundamentally differentiated in their childhood worldviews?",
+                options: [
+                    { text: "Victor is interested in human languages, while Elizabeth is obsessed with physical biology.", rationale: "Incorrect. This reverses the classic foil; Victor is the one obsessed with physical chemistry and natural causes.", isCorrect: false },
+                    { text: "Victor seeks to explore foreign countries, whereas Elizabeth refuses to leave the confines of Geneva.", rationale: "Incorrect. Both enjoy traveling, but their modes of processing their environments differ.", isCorrect: false },
+                    { text: "Victor investigates the hidden causes and laws of nature, while Elizabeth delights in the appearance of things.", rationale: "Correct. Victor seeks the secrets of nature and investigates causes, while Elizabeth takes a tranquil, contemplative pleasure in the beauty and appearances of natural settings.", isCorrect: true },
+                    { text: "Victor is deeply religious and superstitious, whereas Elizabeth is a pure empirical rationalist.", rationale: "Incorrect. If anything, Victor's focus is on occult/scientific mastery, whereas Elizabeth represents Romantic aestheticism.", isCorrect: false }
+                ],
+                hint: "Recall who is interested in 'causes' and who is captivated by 'majestic shapes' and seasons."
+            },
+            {
+                id: 3,
+                question: "What quality in young Frankenstein is identified as his ultimate tragic flaw (hamartia)?",
+                options: [
+                    { text: "A physical weakness that makes him dependent on others for survival.", rationale: "Incorrect. Victor is physically active and resilient, even traveling alone.", isCorrect: false },
+                    { text: "An inability to make friends or appreciate the loyalty of his companions.", rationale: "Incorrect. He shares intense friendships with Elizabeth and Clerval.", isCorrect: false },
+                    { text: "His 'vehement passions' and the ferocious intensity with which he pursues learning.", rationale: "Correct. Victor notes that his passions were violent, leading him to pursue his studies with a ferocity that bordered on obsession.", isCorrect: true },
+                    { text: "A deep greed for wealth and political power in the republic of Geneva.", rationale: "Incorrect. Victor cares nothing for standard social or political triumphs, only absolute scientific mastery.", isCorrect: false }
+                ],
+                hint: "Think about the adjective Victor uses to describe his early temper and pursuit of knowledge."
+            },
+            {
+                id: 4,
+                question: "How does Henry Clerval serve as an essential literary foil to Victor in Chapter II?",
+                options: [
+                    { text: "He shares Victor's exact obsession with alchemical science, but has better laboratory equipment.", rationale: "Incorrect. Clerval has no interest in natural sciences or chemistry.", isCorrect: false },
+                    { text: "He focuses on heroic romances, books of chivalry, and the moral relations of things rather than science.", rationale: "Correct. Clerval is adventurous and literary, preoccupied with chivalry, legends, and human moral interactions, acting as a contrast to Victor's material sciences.", isCorrect: true },
+                    { text: "He acts as a conservative voice of reason who constant attempts to convince Victor to become a priest.", rationale: "Incorrect. Clerval's father is a businessman; Clerval is adventurous and romantic, not theological.", isCorrect: false },
+                    { text: "He is physically aggressive and bullies Victor throughout their schooling.", rationale: "Incorrect. They share a deep, peaceful, and life-long intellectual friendship.", isCorrect: false }
+                ],
+                hint: "Think about what kind of stories and subjects Clerval occupied his young mind with."
+            },
+            {
+                id: 5,
+                question: "What specific ambition do Cornelius Agrippa and early alchemists trigger in young Victor?",
+                options: [
+                    { text: "The desire to map the stars and master astrological navigation.", rationale: "Incorrect. Astrology is a minor part; his primary desire is physical and biological mastery.", isCorrect: false },
+                    { text: "The pursuit of absolute political power and absolute dominion over Geneva.", rationale: "Incorrect. Victor's goals are metaphysical, not geopolitical.", isCorrect: false },
+                    { text: "The pursuit of the elixir of life to banish all disease from the human frame.", rationale: "Correct. Victor writes that he wanted to master the grand powers of old, particularly finding the elixir of life to render humans invulnerable to disease.", isCorrect: true },
+                    { text: "The discovery of mathematical formulas to construct indestructible defensive forts.", rationale: "Incorrect. He briefly turns to mathematics later as a protective escape, not as an initial alchemical ambition.", isCorrect: false }
+                ],
+                hint: "Consider what alchemical potion is designed to conquer physical vulnerability and mortality."
+            },
+            {
+                id: 6,
+                question: "Why does Victor temporarily turn his attention to the study of mathematics in Chapter II?",
+                options: [
+                    { text: "His father threatened to disinherit him if he did not master financial accounts.", rationale: "Incorrect. His father was indifferent, only calling his alchemy 'sad trash' without explaining why.", isCorrect: false },
+                    { text: "He was fascinated by the geometric architecture of Ingolstadt's university.", rationale: "Incorrect. He decided on mathematics before leaving for Ingolstadt.", isCorrect: false },
+                    { text: "Witnessing a blasted oak shattered by lightning and hearing modern scientific theories shattered his old alchemical ideals.", rationale: "Correct. The sight of the totally destroyed oak and explanations of galvanism/electricity disillusioned him with alchemists, driving him to the secure science of mathematics.", isCorrect: true },
+                    { text: "Elizabeth begged him to write mathematical poetry for her.", rationale: "Incorrect. Elizabeth preferred physical beauty and contemplation over numbers.", isCorrect: false }
+                ],
+                hint: "Remember the dramatic natural phenomenon he witnessed at the age of fifteen."
+            },
+            {
+                id: 7,
+                question: "How does Victor retrospectively view his sudden shift from natural philosophy to mathematics?",
+                options: [
+                    { text: "As a waste of time that set his education back by five years.", rationale: "Incorrect. He found mathematics to be built on very solid foundations.", isCorrect: false },
+                    { text: "As his guardian angel's last effort to guide him away from the path to ruin.", rationale: "Correct. Victor explicitly notes that this shift was his guardian angel's final attempt to shield him from the destructive path destiny had decreed for him.", isCorrect: true },
+                    { text: "As the moment he realized he wanted to become a professional military surveyor.", rationale: "Incorrect. He has no military ambitions.", isCorrect: false },
+                    { text: "As a sign that his parents were wrong about his potential.", rationale: "Incorrect. His father approved of the turn away from alchemy.", isCorrect: false }
+                ],
+                hint: "Think about the supernatural, protective metaphor Victor uses to describe this temporary academic detour."
+            },
+            {
+                id: 8,
+                question: "What is highly ironical about the tragic death of Victor's mother, Caroline?",
+                options: [
+                    { text: "She died from a disease she had spent her whole life trying to scientifically cure.", rationale: "Incorrect. Caroline is not a scientist or physician.", isCorrect: false },
+                    { text: "She caught the fatal scarlet fever while nursing her beloved Elizabeth back to health.", rationale: "Correct. Caroline's maternal devotion led her to attend Elizabeth's sickbed, saving Elizabeth but contracting the fatal disease herself.", isCorrect: true },
+                    { text: "She died on the very day of Victor's graduation, preventing her from seeing his success.", rationale: "Incorrect. She died before Victor even departed Geneva for his university studies.", isCorrect: false },
+                    { text: "She passed away due to the extreme freezing temperatures of a sudden Swiss winter.", rationale: "Incorrect. She died of scarlet fever.", isCorrect: false }
+                ],
+                hint: "Contrast who survived the sickness and who was lost because of caring for them."
+            },
+            {
+                id: 9,
+                question: "What does Victor's psychological struggle during his departure to Ingolstadt indicate about his future?",
+                options: [
+                    { text: "His intense hatred of traveling by carriage foreshadows his eventual physical paralysis.", rationale: "Incorrect. The travel is not what causes him pain, but the social dislocation.", isCorrect: false },
+                    { text: "He is sad to be alone and fears meeting strangers, foreshadowing his extreme isolation when creating his creature.", rationale: "Correct. Victor's melancholy over leaving his family and fear of entering a world of strangers foreshadows his self-imposed reclusiveness during his studies at Ingolstadt.", isCorrect: true },
+                    { text: "He decides that he must return to Geneva immediately, foreshadowing his quick failure as a student.", rationale: "Incorrect. He pushes through and excels at the university despite his initial hesitation.", isCorrect: false },
+                    { text: "His immediate desire to meet foreign sailors foreshadows his future voyages.", rationale: "Incorrect. This describes Walton, not Victor.", isCorrect: false }
+                ],
+                hint: "Think about how his feeling of being 'totally unfitted to go among strangers' connects to his later lab work."
+            },
+            {
+                id: 10,
+                question: "How does M. Waldman act as a catalytic force for Victor's scientific obsession compared to M. Krempe?",
+                options: [
+                    { text: "He agrees that Cornelius Agrippa was a complete fool and convinces Victor to study botany instead.", rationale: "Incorrect. Krempe is the one who mocked the old alchemists; Waldman took a different approach.", isCorrect: false },
+                    { text: "He physically forces Victor to work eighty hours a week in the chemistry laboratories.", rationale: "Incorrect. Waldman is gentle, polite, and offers mentorship rather than physical coercion.", isCorrect: false },
+                    { text: "He validates Victor's alchemical heroes, explaining that ancient dreamers paved the way for modern, miraculous chemistry.", rationale: "Correct. Waldman reconciles alchemy with modern chemistry, showing that modern science can achieve the 'unlimited powers' and miracles the ancient alchemists only dreamed of, catalyzing Victor's hubris.", isCorrect: true },
+                    { text: "He offers Victor a high-paying job as a medical doctor in the German government.", rationale: "Incorrect. Victor is a student; his motivations are purely intellectual and power-seeking, not commercial.", isCorrect: false }
+                ],
+                hint: "Consider how Waldman links the old 'grand dreams' of alchemy with the practical 'miracles' of modern chemistry."
+            }
+        ];
+
+        // Core State Object
+        let state = {
+            activeChapter: 'ch1',
+            activeWorkspaceTab: 'quiz',
+            activeHighlights: {
+                hubris: false,
+                sublime: false,
+                devotion: false,
+                alchemy: false
+            },
+            quizAnswers: {}, // Format: { questionId: selectedIndex }
+            refAnswers: {
+                'ref-q1': '',
+                'ref-q2': '',
+                'ref-q3': '',
+                'ct-overall': '' // single overall synthesis question instead of ct-ch1, ct-ch2, ct-ch3
+            },
+            studentNote: ''
+        };
+
+        // Initialize App on Load
+        window.addEventListener('DOMContentLoaded', () => {
+            loadStateFromStorage();
+            renderQuiz();
+            applyWorkspaceTabUI();
+            applyChapterUI();
+            applyHighlighterUI();
+            updateProgressBar();
+            
+            // Populate written reflections if saved
+            document.getElementById('ref-q1').value = state.refAnswers['ref-q1'] || '';
+            document.getElementById('ref-q2').value = state.refAnswers['ref-q2'] || '';
+            document.getElementById('ref-q3').value = state.refAnswers['ref-q3'] || '';
+            document.getElementById('ct-overall').value = state.refAnswers['ct-overall'] || '';
+            
+            // Populate notepad
+            document.getElementById('student-notepad').value = state.studentNote || '';
+
+            showToast("SetSail Novel Course configured. Unified Chapters I–III Critical Thinking synthesis workspace ready.", "info");
+        });
+
+        // Load State from LocalStorage
+        function loadStateFromStorage() {
+            const saved = localStorage.getItem('setSail_frankenstein_lessons_v1_updated_v2');
+            if (saved) {
+                try {
+                    const parsed = JSON.parse(saved);
+                    state = { ...state, ...parsed };
+                } catch (e) {
+                    console.error("Could not parse saved state:", e);
+                }
+            } else {
+                // Try migration from older version if exists
+                const olderSaved = localStorage.getItem('setSail_frankenstein_lessons_v1_updated');
+                if (olderSaved) {
+                    try {
+                        const parsed = JSON.parse(olderSaved);
+                        // Map older ct chapters to overall if present to preserve typing
+                        state = { 
+                            ...state, 
+                            ...parsed,
+                            refAnswers: {
+                                'ref-q1': parsed.refAnswers?.['ref-q1'] || '',
+                                'ref-q2': parsed.refAnswers?.['ref-q2'] || '',
+                                'ref-q3': parsed.refAnswers?.['ref-q3'] || '',
+                                'ct-overall': parsed.refAnswers?.['ct-overall'] || parsed.refAnswers?.['ct-ch3'] || parsed.refAnswers?.['ct-ch2'] || parsed.refAnswers?.['ct-ch1'] || ''
+                            }
+                        };
+                    } catch (e) {
+                        console.warn("Older local storage migration bypassed.");
+                    }
+                }
+            }
+        }
+
+        // Save State to LocalStorage
+        function saveState() {
+            localStorage.setItem('setSail_frankenstein_lessons_v1_updated_v2', JSON.stringify(state));
+            updateProgressBar();
+        }
+
+        // Reset Workstation
+        function resetWorkstation() {
+            localStorage.removeItem('setSail_frankenstein_lessons_v1_updated_v2');
+            localStorage.removeItem('setSail_frankenstein_lessons_v1_updated');
+            localStorage.removeItem('setSail_frankenstein_lessons_v1');
+            state = {
+                activeChapter: 'ch1',
+                activeWorkspaceTab: 'quiz',
+                activeHighlights: {
+                    hubris: false,
+                    sublime: false,
+                    devotion: false,
+                    alchemy: false
+                },
+                quizAnswers: {},
+                refAnswers: {
+                    'ref-q1': '',
+                    'ref-q2': '',
+                    'ref-q3': '',
+                    'ct-overall': ''
+                },
+                studentNote: ''
+            };
+            
+            // Reset input text fields
+            document.getElementById('ref-q1').value = '';
+            document.getElementById('ref-q2').value = '';
+            document.getElementById('ref-q3').value = '';
+            document.getElementById('ct-overall').value = '';
+            document.getElementById('student-notepad').value = '';
+
+            // Close exemplars
+            document.getElementById('exemplar-q1').classList.add('hidden');
+            document.getElementById('exemplar-q2').classList.add('hidden');
+            document.getElementById('exemplar-q3').classList.add('hidden');
+            document.getElementById('exemplar-ct-overall').classList.add('hidden');
+
+            saveState();
+            renderQuiz();
+            applyWorkspaceTabUI();
+            applyChapterUI();
+            applyHighlighterUI();
+            
+            showToast("All workstation progress has been cleared.", "warning");
+        }
+
+        // Update Progress Tracker (Calculates Quiz Answers + Syllabus Answers + Single Critical Thinking Answer)
+        function updateProgressBar() {
+            let totalSteps = quizData.length + 3 + 1; // 10 quiz + 3 reflections + 1 comprehensive critical thinking = 14 steps total
+            let completed = 0;
+
+            // Quiz progress
+            Object.keys(state.quizAnswers).forEach(key => {
+                if (state.quizAnswers[key] !== undefined) completed++;
+            });
+
+            // Reflection progress
+            if (state.refAnswers['ref-q1'] && state.refAnswers['ref-q1'].trim().length > 10) completed++;
+            if (state.refAnswers['ref-q2'] && state.refAnswers['ref-q2'].trim().length > 10) completed++;
+            if (state.refAnswers['ref-q3'] && state.refAnswers['ref-q3'].trim().length > 10) completed++;
+
+            // Unified Critical thinking progress
+            if (state.refAnswers['ct-overall'] && state.refAnswers['ct-overall'].trim().length > 10) completed++;
+
+            let percentage = Math.round((completed / totalSteps) * 100);
+            
+            const pBar = document.getElementById('progress-bar');
+            const pText = document.getElementById('progress-text');
+            if (pBar && pText) {
+                pBar.style.width = `${percentage}%`;
+                pText.innerText = `${percentage}%`;
+            }
+        }
+
+        // Toast Messages
+        function showToast(message, type = "info") {
+            const toast = document.getElementById('toast');
+            const toastMsg = document.getElementById('toast-message');
+            const toastBox = document.getElementById('toast-icon-box');
+            
+            toastMsg.innerText = message;
+            
+            // Color mapping
+            if (type === "warning") {
+                toastBox.className = "bg-rose-600 text-white rounded p-1.5";
+            } else if (type === "success") {
+                toastBox.className = "bg-emerald-600 text-white rounded p-1.5";
+            } else {
+                toastBox.className = "bg-indigo-600 text-white rounded p-1.5";
+            }
+
+            // Slide in
+            toast.classList.remove('translate-y-12', 'opacity-0', 'pointer-events-none');
+            
+            setTimeout(() => {
+                toast.classList.add('translate-y-12', 'opacity-0', 'pointer-events-none');
+            }, 4000);
+        }
+
+        // Switch Between Chapters
+        function switchChapter(chapId) {
+            state.activeChapter = chapId;
+            applyChapterUI();
+            saveState();
+        }
+
+        function applyChapterUI() {
+            // Content divs
+            document.getElementById('content-ch1').classList.add('hidden');
+            document.getElementById('content-ch2').classList.add('hidden');
+            document.getElementById('content-ch3').classList.add('hidden');
+            document.getElementById(`content-${state.activeChapter}`).classList.remove('hidden');
+
+            // Tabs Styling
+            const tabs = ['ch1', 'ch2', 'ch3'];
+            tabs.forEach(t => {
+                const btn = document.getElementById(`tab-${t}`);
+                if (t === state.activeChapter) {
+                    btn.className = "px-3 py-1 rounded-md text-xs font-semibold transition-all shadow-sm bg-indigo-600 text-white";
+                } else {
+                    btn.className = "px-3 py-1 rounded-md text-xs font-semibold transition-all bg-slate-200 text-slate-700 hover:bg-slate-300";
+                }
+            });
+
+            // Auto Scroll container back to top on chapter change
+            document.getElementById('text-container').scrollTop = 0;
+        }
+
+        // Toggle Highlighter
+        function toggleHighlight(type) {
+            state.activeHighlights[type] = !state.activeHighlights[type];
+            applyHighlighterUI();
+            saveState();
+        }
+
+        function applyHighlighterUI() {
+            const types = ['hubris', 'sublime', 'devotion', 'alchemy'];
+            
+            types.forEach(t => {
+                const btn = document.getElementById(`hl-${t}`);
+                const isSelected = state.activeHighlights[t];
+                
+                // Color mapping for active states
+                let activeColorClass = "";
+                let baseColorClass = "";
+                
+                if (t === 'hubris') {
+                    activeColorClass = "bg-red-500 text-white border-red-500";
+                    baseColorClass = "border-red-300 bg-red-50 text-red-700 hover:bg-red-100";
+                } else if (t === 'sublime') {
+                    activeColorClass = "bg-emerald-500 text-white border-emerald-500";
+                    baseColorClass = "border-emerald-300 bg-emerald-50 text-emerald-700 hover:bg-emerald-100";
+                } else if (t === 'devotion') {
+                    activeColorClass = "bg-blue-500 text-white border-blue-500";
+                    baseColorClass = "border-blue-300 bg-blue-50 text-blue-700 hover:bg-blue-100";
+                } else if (t === 'alchemy') {
+                    activeColorClass = "bg-amber-500 text-white border-amber-500";
+                    baseColorClass = "border-amber-300 bg-amber-50 text-amber-700 hover:bg-amber-100";
+                }
+
+                if (isSelected) {
+                    btn.className = `text-xs px-2.5 py-1 rounded-full border transition-all font-semibold flex items-center gap-1.5 ${activeColorClass}`;
+                } else {
+                    btn.className = `text-xs px-2.5 py-1 rounded-full border transition-all font-medium flex items-center gap-1.5 ${baseColorClass}`;
+                }
+
+                // Render highlighting in text panes
+                const elements = document.querySelectorAll(`.text-${t}`);
+                elements.forEach(el => {
+                    if (isSelected) {
+                        el.classList.add(`highlight-${t}`);
+                    } else {
+                        el.classList.remove(`highlight-${t}`);
+                    }
+                });
+            });
+        }
+
+        // Show Vocabulary Definition
+        function showVocab(term, definition) {
+            const box = document.getElementById('vocab-box');
+            const title = document.getElementById('vocab-title');
+            const desc = document.getElementById('vocab-desc');
+            
+            title.innerText = term;
+            desc.innerText = definition;
+            
+            box.classList.remove('hidden');
+        }
+
+        // Hide Vocabulary Definition Panel
+        function hideVocab() {
+            document.getElementById('vocab-box').classList.add('hidden');
+        }
+
+        // Switch Workspace Tabs
+        function switchWorkspaceTab(tabId) {
+            state.activeWorkspaceTab = tabId;
+            applyWorkspaceTabUI();
+            saveState();
+        }
+
+        function applyWorkspaceTabUI() {
+            const tabs = ['quiz', 'reflection', 'lit-terms', 'notes'];
+            
+            tabs.forEach(t => {
+                const btn = document.getElementById(`tab-btn-${t}`);
+                const pane = document.getElementById(`pane-${t}`);
+                
+                if (t === state.activeWorkspaceTab) {
+                    btn.className = "flex-1 min-w-[80px] py-3 text-[10px] font-bold uppercase tracking-wider border-b-2 border-indigo-500 text-indigo-400 transition-all bg-slate-800/30";
+                    pane.classList.remove('hidden');
+                } else {
+                    btn.className = "flex-1 min-w-[80px] py-3 text-[10px] font-bold uppercase tracking-wider border-b-2 border-transparent text-slate-400 hover:text-slate-200 transition-all";
+                    pane.classList.add('hidden');
+                }
+            });
+        }
+
+        // Toggle Literary Term Text Box
+        function toggleTermEvidence(termId) {
+            const card = document.getElementById(termId);
+            if (card.classList.contains('hidden')) {
+                card.classList.remove('hidden');
+            } else {
+                card.classList.add('hidden');
+            }
+        }
+
+        // Render Quiz Questions
+        function renderQuiz() {
+            const quizContainer = document.getElementById('quiz-list');
+            quizContainer.innerHTML = '';
+
+            quizData.forEach((q, qIdx) => {
+                const questionDiv = document.createElement('div');
+                questionDiv.className = "p-4 bg-slate-50 border border-slate-200 rounded-lg space-y-3 shadow-sm";
+                
+                const chosenIdx = state.quizAnswers[q.id];
+
+                // Header
+                let headerHTML = `
+                    <div class="flex justify-between items-start gap-3">
+                        <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Question ${qIdx + 1} of 10</span>
+                        <button onclick="toggleHint('hint-${q.id}')" class="text-xs text-indigo-600 hover:text-indigo-800 font-semibold flex items-center gap-1">
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                            Toggle Hint
+                        </button>
+                    </div>
+                    <p class="text-sm font-semibold text-slate-900">${q.question}</p>
+                    <div id="hint-${q.id}" class="hidden text-xs bg-indigo-50/70 text-indigo-950 p-2.5 rounded-md border border-indigo-100 italic leading-relaxed">
+                        <strong>Analytical Hint:</strong> ${q.hint}
+                    </div>
+                `;
+
+                // Render Options
+                let optionsHTML = `<div class="space-y-2 mt-2">`;
+                q.options.forEach((opt, optIdx) => {
+                    let btnClass = "w-full text-left p-3 rounded-md text-xs border transition-all flex flex-col gap-1 select-text ";
+                    
+                    if (chosenIdx !== undefined) {
+                        // Question has been answered
+                        if (optIdx === chosenIdx) {
+                            if (opt.isCorrect) {
+                                btnClass += "bg-emerald-50 border-emerald-500 text-emerald-950 ring-1 ring-emerald-500";
+                            } else {
+                                btnClass += "bg-rose-50 border-rose-500 text-rose-950 ring-1 ring-rose-500";
+                            }
+                        } else if (opt.isCorrect) {
+                            btnClass += "bg-emerald-50 border-emerald-300 text-emerald-950";
+                        } else {
+                            btnClass += "bg-white border-slate-200 text-slate-500 opacity-60";
+                        }
+                    } else {
+                        // Unanswered
+                        btnClass += "bg-white hover:bg-slate-100 border-slate-200 text-slate-700 hover:border-slate-300 active:bg-slate-200";
+                    }
+
+                    optionsHTML += `
+                        <button onclick="selectOption(${q.id}, ${optIdx})" ${chosenIdx !== undefined ? 'disabled' : ''} class="${btnClass}">
+                            <span class="font-semibold">${opt.text}</span>
+                            ${chosenIdx !== undefined && (optIdx === chosenIdx || opt.isCorrect) ? `
+                                <span class="text-[10px] mt-1 italic block leading-relaxed ${opt.isCorrect ? 'text-emerald-700' : 'text-rose-700'}">
+                                    ${opt.rationale}
+                                </span>
+                            ` : ''}
+                        </button>
+                    `;
+                });
+                optionsHTML += `</div>`;
+
+                questionDiv.innerHTML = headerHTML + optionsHTML;
+                quizContainer.appendChild(questionDiv);
+            });
+        }
+
+        // Toggle Single Hint
+        function toggleHint(hintId) {
+            const h = document.getElementById(hintId);
+            if (h.classList.contains('hidden')) {
+                h.classList.remove('hidden');
+            } else {
+                h.classList.add('hidden');
+            }
+        }
+
+        // Option Selection Handler
+        function selectOption(qId, optIdx) {
+            state.quizAnswers[qId] = optIdx;
+            
+            // Check correctness to show immediate feedback
+            const questionObj = quizData.find(q => q.id === qId);
+            const selectedOpt = questionObj.options[optIdx];
+            
+            saveState();
+            renderQuiz();
+
+            if (selectedOpt.isCorrect) {
+                showToast("Splendid answer! Analysis validated.", "success");
+            } else {
+                showToast("Analysis incorrect. Review the diagnostic explanation.", "warning");
+            }
+        }
+
+        // Reflection Journal Save Handler
+        function saveReflection(promptId) {
+            const val = document.getElementById(promptId).value;
+            state.refAnswers[promptId] = val;
+            saveState(); // Will recalculate completion
+        }
+
+        function toggleExemplar(exemplarId) {
+            const ex = document.getElementById(exemplarId);
+            if (ex.classList.contains('hidden')) {
+                ex.classList.remove('hidden');
+            } else {
+                ex.classList.add('hidden');
+            }
+        }
+
+        // Notes Save Handler
+        function saveNote() {
+            const text = document.getElementById('student-notepad').value;
+            state.studentNote = text;
+            saveState();
+        }
+    </script>
+</body>
+</html>
